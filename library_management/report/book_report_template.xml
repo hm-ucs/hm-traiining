@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<template id="report_library_book">
+		<t t-call="web.html_container">
+			<t t-foreach="docs" t-as="o">
+				<t t-call="web.external_layout">
+					<div>
+						<h2>Book Borrow Report</h2>
+						<table class="table table-sm">
+							<tr>
+								<th>Book Code</th>
+								<td t-out="o.book_code"/>
+							</tr>
+							<tr>
+								<th>Book Name</th>
+								<td t-out="o.name"/>
+							</tr>
+							<tr>
+								<th>Author</th>
+								<td t-out="o.author_id.name"/>
+							</tr>
+							<tr>
+								<th>Price</th>
+								<td t-out="o.price"/>
+							</tr>
+						</table>
+						<table class="table table_bordered">
+							<h3> Borrow History </h3>
+							<thead>
+								<tr>
+									<th>Borrower Name</th>
+									<th>Borrow Date</th>
+									<th>Return Date</th>
+									<th>Status</th>
+									<th>Fine Amount</th>
+								</tr>
+							</thead>
+							<tbody>
+								<t t-foreach="o.borrow_ids" t-as="line">
+									<tr>
+										<td t-out="line.member_id.name"/>
+										<td t-out="line.borrow_date"/>
+										<td t-out="line.return_date"/>
+										<td t-out="line.status"/>
+										<td>
+										    <t t-if="line.fine_ids">
+										        <t t-foreach="line.fine_ids" t-as="fine">
+										            ₹ <t t-out="fine.amount"/>
+										        </t>
+										    </t>
+										    <t t-else="">No Fine</t>
+										</td>
+									</tr>
+								</t>
+							</tbody>
+						</table>
+					</div>
+				</t>
+			</t>
+		</t>
+	</template>
+</odoo>

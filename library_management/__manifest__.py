@@ -1,0 +1,32 @@
+{
+    "name": "Library Management",
+    "version": "19.0.1.0.0",
+    "summary": "Manage library books",
+    "description": "Simple library management module to manage books",
+    "category": "Education",
+    "author": "Admin",
+    "license": "LGPL-3",
+    "depends": ["base","contacts","mail","web","website","auth_signup","portal"],
+    "data": [
+
+        "security/ir.model.access.csv",
+        "views/book_sequence.xml",
+        "views/library_books_views.xml",
+        "views/library_category_views.xml",
+        "wizards/force_stop_borrow_wizard_views.xml",
+        "wizards/force_stop_borrow_action.xml",
+        "wizards/server_action.xml",
+        "wizards/set_deadline_views.xml",
+        "views/library_borrow_views.xml",
+        "views/library_member_views.xml",
+        "views/library_fine_views.xml",
+        "views/library_registration_form.xml",
+        "data/email_template.xml",
+        "report/book_report.xml",
+        "report/book_report_template.xml",
+        "views/library_menus.xml",
+    ],
+    "installable": True,
+    "application": True,
+}
+
