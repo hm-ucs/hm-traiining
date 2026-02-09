@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_urban_order" model="ir.sequence">
+        <field name="name">Urban Order</field>
+        <field name="code">urban.order</field>
+        <field name="prefix">UG-</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<odoo>
+    <record id="res_company_form_urban" model="ir.ui.view">
+        <field name="name">res.company.form.urban</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Urban Garden">
+                    <group>
+                        <field name="urban_eco_policy"/>
+                        <field name="urban_default_eco_grade"/>
+                        <field name="urban_manufacturing_enabled"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
