@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_company_urban,company urban,base.model_res_company,urban_garden.group_urban_admin,1,1,1,0
+access_urban_service_task_template,access.urban.service.task.template,model_urban_service_task_template,base.group_user,1,1,1,1

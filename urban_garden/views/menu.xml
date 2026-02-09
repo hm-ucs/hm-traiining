@@ -1,0 +1,40 @@
+<odoo>
+    <menuitem id="urban_root_menu"
+              name="Urban Garden ERP"
+              sequence="10"/>
+
+    <menuitem id="urban_sales_menu"
+              name="Sales"
+              parent="urban_root_menu"
+              sequence="20"/>
+
+    <menuitem id="urban_inventory_menu"
+              name="Inventory"
+              parent="urban_root_menu"
+              sequence="30"/>
+
+    <menuitem id="urban_manufacturing_menu"
+              name="Manufacturing"
+              parent="urban_root_menu"
+              sequence="40"/>
+
+    <menuitem id="urban_pos_menu"
+              name="Point of Sale"
+              parent="urban_root_menu"
+              sequence="50"/>
+
+    <menuitem id="urban_website_menu"
+              name="Website"
+              parent="urban_root_menu"
+              sequence="60"/>
+
+    <menuitem id="urban_marketing_menu"
+              name="Marketing"
+              parent="urban_root_menu"
+              sequence="70"/>
+
+    <menuitem id="urban_config_menu"
+              name="Configuration"
+              parent="urban_root_menu"
+              sequence="100"/>
+</odoo>

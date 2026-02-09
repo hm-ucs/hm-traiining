@@ -1,0 +1,50 @@
+<odoo>
+	<record id="view_sale_order_inherit" model="ir.ui.view">
+		<field name="name">sale.order.inherit</field>
+		<field name="model">sale.order</field>
+		<field name="inherit_id" ref="sale.view_order_form"/>
+		<field name="arch" type="xml">
+
+			<xpath expr="//header" position="inside">
+				<field name="priority_level"/>
+			</xpath>
+
+			<xpath expr="//sheet/group" position="inside">
+				<group string="Custom Information">
+					<field name="delivery_note"/>
+					<field name="c_amount"/>
+					<field name="is_urgent"/>
+					<field name="internal_remark"/>
+				</group>
+			</xpath>
+		</field>
+	</record>
+
+	<record id="view_sale_order_tree_inherit_custom_amount" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.custom.amount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="c_amount"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+
+	<record id="view_stock_move_line_tree_inherit_priority" model="ir.ui.view">
+        <field name="name">stock.move.line.tree.inherit.priority</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="priority_level" string="Priority"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

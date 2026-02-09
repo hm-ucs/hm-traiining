@@ -1,0 +1,14 @@
+<odoo>
+    <record id="action_set_mo_urgent" model="ir.actions.server">
+        <field name="name">Set MO Urgent</field>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+            for mo in records:
+                if mo.origin:
+                    mo.write({'urgent': True})
+        </field>
+    </record>
+</odoo>

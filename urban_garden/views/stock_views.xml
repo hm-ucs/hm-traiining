@@ -1,0 +1,23 @@
+<odoo>
+    <record id="urban_stock_picking_inspection_form" model="ir.ui.view">
+        <field name="name">urban.stock.picking.inspection.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add Inspection tab ONLY when required -->
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Inspection"
+                      modifiers="{'invisible': [('requires_inspection', '=', False)]}">
+                    <group>
+                        <field name="inspection_done"/>
+                        <field name="damage_detected"/>
+                        <field name="damage_report"
+                               modifiers="{'required': [('damage_detected', '=', True)]}"/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

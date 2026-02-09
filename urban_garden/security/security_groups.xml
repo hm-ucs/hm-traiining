@@ -1,0 +1,21 @@
+<odoo>
+    <record id="group_urban_admin" model="res.groups">
+        <field name="name">Urban Garden Admin</field>
+    </record>
+
+    <record id="group_urban_sales" model="res.groups">
+        <field name="name">Urban Garden Sales</field>
+    </record>
+
+    <record id="group_urban_inventory" model="res.groups">
+        <field name="name">Urban Garden Inventory</field>
+    </record>
+
+    <record id="group_urban_production" model="res.groups">
+        <field name="name">Urban Garden Production</field>
+    </record>
+
+    <record id="group_urban_marketing" model="res.groups">
+        <field name="name">Urban Garden Marketing</field>
+    </record>
+</odoo>

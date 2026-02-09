@@ -1,0 +1,5 @@
+<odoo>
+	<record id="mailing_list_urban" model="mailing.list">
+		<field name="name">Urban Website Leads</field>
+	</record>
+</odoo>
