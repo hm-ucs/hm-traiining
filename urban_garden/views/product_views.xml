@@ -1,0 +1,45 @@
+<odoo>
+    <record id="urban_product_template_form" model="ir.ui.view">
+        <field name="name">urban.product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+
+            <!--Adding new tab sale order which display last 5 sale order records-->
+            <xpath expr="//notebook" position="inside">
+                <page string="Sale Orders">
+                    <field name="sale_order_line_ids" nolabel="1">
+                        <list>
+                            <field name="order_id"/>
+                            <field name="order_partner_id"/>
+                            <field name="product_uom_qty"/>
+                            <field name="price_unit"/>
+                            <field name="price_subtotal"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+
+            <!-- ECO + FRAGILE (Inventory Tab) -->
+            <xpath expr="//page[@name='inventory']//group" position="inside">
+                <group string="Urban Garden Compliance">
+                    <field name="eco_grade"/>
+                    <field name="is_fragile"/>
+                </group>
+            </xpath>
+
+            <!-- SERVICE CONFIGURATION (Sales Tab) -->
+            <xpath expr="//page[@name='sales']//group" position="inside">
+                <group string="Service Configuration" modifiers="{'invisible': [('categ_id', '!=', 'service')]}">
+                    <field name="is_installation_service"/>
+                    <field name="plant_maintenance_cycle_days" modifiers="{'invisible': [('is_installation_service', '=', False)]}"/>
+                    
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

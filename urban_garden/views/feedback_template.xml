@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="product_feedback_on_page"
+              inherit_id="website_sale.product"
+              name="Product Feedback Section">
+
+        <xpath expr="//div[@id='product_details']" position="after">
+
+            <div class="container mt-5" id="product_feedback_section">
+
+                <!-- ⭐ FEEDBACK LIST -->
+                <h4 class="mb-3">Customer Reviews</h4>
+
+                <t t-set="feedbacks"
+                   t-value="request.env['urban.product.feedback'].sudo().search([
+                        ('product_id', '=', product.product_tmpl_id.id),
+                        ('is_published', '=', True)
+                   ])"/>
+
+                <t t-if="feedbacks">
+                    <t t-foreach="feedbacks" t-as="fb">
+                        <div class="border p-3 mb-3 rounded">
+                            <strong t-esc="fb.partner_id.name"/>
+                            <span class="ms-2 text-warning">
+                                <t t-esc="'★' * int(fb.rating)"/>
+                            </span>
+                            <p class="mt-2" t-esc="fb.feedback"/>
+                        </div>
+                    </t>
+                </t>
+
+                <t t-if="not feedbacks">
+                    <p class="text-muted">No reviews yet.</p>
+                </t>
+
+                <!-- 📝 FEEDBACK FORM -->
+                <t t-if="request.env.user._is_public() == False">
+                    <h4 class="mt-4">Write a Review</h4>
+
+                    <form action="/urban/product/feedback/submit"
+                          method="post">
+
+                        <input type="hidden" name="product_id"
+                               t-att-value="product.product_tmpl_id.id"/>
+
+                        <input type="hidden" name="return_url"
+                               t-att-value="request.httprequest.path"/>
+
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <select name="rating" class="form-control" required="1">
+                                <option value="5">★★★★★</option>
+                                <option value="4">★★★★</option>
+                                <option value="3">★★★</option>
+                                <option value="2">★★</option>
+                                <option value="1">★</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Your Review</label>
+                            <textarea name="feedback"
+                                      class="form-control"
+                                      rows="4"
+                                      required="1"/>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Submit Review
+                        </button>
+                    </form>
+                </t>
+
+                <t t-if="request.env.user._is_public()">
+                    <p class="text-muted mt-3">
+                        Please <a href="/web/login">login</a> to write a review.
+                    </p>
+                </t>
+
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo>

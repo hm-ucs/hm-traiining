@@ -1,0 +1,13 @@
+<!--Schedule action-->
+
+<odoo noupdate='1'>
+	<record id="_cron_mark_set_MO" model="ir.cron">
+		<field name="name">Mark Set MO</field>
+		<field name="model_id" ref="mrp.model_mrp_production"/> 
+		<field name="state">code</field>
+		<field name="code">model._cron_mark_set_MO()</field>
+		<field name="interval_number">1</field>
+		<field name="interval_type">minutes</field>
+		<field name="active">True</field>
+	</record>
+</odoo>

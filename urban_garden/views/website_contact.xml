@@ -1,0 +1,128 @@
+<odoo>
+    <template id="urban_contact_form_template" name="Urban Garden Contact Form">
+        <t t-call="website.layout">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+
+                        <h2 class="mb-4 text-center">Contact Urban Garden</h2>
+
+                        <form action="/urban/contact/submit" method="post" class="o_website_form">
+
+                            <!-- CSRF Token -->
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                            <!-- Name -->
+                            <div class="mb-3">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" name="name" class="form-control" required="required"/>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" required="required"/>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="text" name="phone" class="form-control"/>
+                            </div>
+
+                            <!-- Subject -->
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" name="subject" class="form-control"/>
+                            </div>
+
+                            <!-- Enquiry Type -->
+                            <div class="mb-3">
+                                <label class="form-label">Enquiry Type</label>
+                                <select name="enquiry_type" class="form-select" id="enquiry_type">
+                                    <option value="">Select</option>
+                                    <option value="product">Product</option>
+                                    <option value="service">Service</option>
+                                </select>
+                            </div>
+
+                            <!-- Service Dropdown -->
+                            <div class="mb-3" id="service_field" style="display:none;">
+                                <label class="form-label">Requested Service</label>
+                                <select name="service_id" class="form-select">
+                                    <option value="">Select Service</option>
+                                    <t t-foreach="request.env['product.template'].sudo().search([('categ_id','=','Service')])" t-as="Service">
+                                        <option t-att-value="service.id">
+                                            <t t-esc="Service.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea name="message" rows="4" class="form-control"></textarea>
+                            </div>
+
+                            <!--Add checkbox for subscription-->
+                            <label>
+                                <input type="checkbox" name="subscribe" required="required"/>
+                                I agree to receive marketing emails
+                            </label>
+
+                            <!-- Submit -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary px-5">
+                                    Submit Enquiry
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- JS to toggle service field -->
+            <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function () {
+                    const enquiryType = document.getElementById("enquiry_type");
+                    const serviceField = document.getElementById("service_field");
+
+                    enquiryType.addEventListener("change", function () {
+                        serviceField.style.display = (this.value === "service") ? "block" : "none";
+                    });
+                });
+            </script>
+
+        </t>
+    </template>
+     <template id="thank_you_page" name="Urban Garden Thank You">
+        <t t-call="website.layout">
+            <div class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+
+                        <h2 class="mb-3 text-success">
+                            Thank You!
+                        </h2>
+
+                        <p class="lead">
+                            Your enquiry has been submitted successfully.
+                        </p>
+
+                        <p>
+                            Our team will contact you shortly.
+                        </p>
+
+                        <a href="/" class="btn btn-primary mt-3">
+                            Back to Home
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

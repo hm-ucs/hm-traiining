@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<template id="report_inherit_sale_doc" inherit_id="sale.report_saleorder_document">
+		<!-- Changing Description column label -->
+        <xpath expr="//th[@name='th_description']" position="replace">
+            <th name="th_description" class="text-start">Product Name</th>
+        </xpath>
+	</template>
+</odoo>
